@@ -55,12 +55,12 @@ FONT_PATH = get_font_path()
 # ── Device configs ───────────────────────────────────────────────────
 DEVICE_CONFIGS = {
     "iphone": {
-        "canvas_w": 1290,
-        "canvas_h": 2796,
-        "device_w": 1030,
+        "canvas_w": 1320,
+        "canvas_h": 2868,
+        "device_w": 1056,
         "bezel": 15,
         "screen_corner_r": 62,
-        "device_y": 720,
+        "device_y": 740,
         "text_top": 200,
         "verb_size_max": 256,
         "verb_size_min": 150,
@@ -225,7 +225,7 @@ def main():
     p.add_argument("--screenshot", required=True, help="Simulator screenshot path")
     p.add_argument("--output", required=True, help="Output file path")
     p.add_argument("--device", default="iphone", choices=["iphone", "ipad"],
-                   help="Device type: iphone (default) or ipad")
+                   help="Device type: iphone 6.9\" (default) or ipad")
     args = p.parse_args()
 
     compose(args.bg, args.verb, args.desc, args.screenshot, args.output, args.device)

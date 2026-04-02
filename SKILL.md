@@ -240,7 +240,7 @@ App Store Connect is **very strict** about image dimensions — it will reject s
 | iPhone 6.9" | 1320 x 2868px | 2868 x 1320px |
 | iPad 12.9" | 2048 x 2732px | 2732 x 2048px |
 
-Default to **1290 x 2796px** (iPhone 6.7") unless the user specifies otherwise. Ask the user which size(s) they need — iPhone only, iPad only, or both. Up to 10 screenshots can be uploaded per display size.
+Default to **1320 x 2868px** (iPhone 6.9") unless the user specifies otherwise. Ask the user which size(s) they need — iPhone only, iPad only, or both. Up to 10 screenshots can be uploaded per display size.
 
 For iPad screenshots, pass `--device ipad` to compose.py. The output will be 2048×2732px using the iPad 12.9" device frame template.
 
@@ -314,7 +314,7 @@ python3 "$SKILL_DIR/compose.py" \
   --output screenshots/03-[benefit-slug]/scaffold.png
 ```
 
-This outputs pixel-perfect 1290×2796 PNGs with:
+This outputs pixel-perfect 1320×2868 PNGs with:
 - Bold white headline text (verb auto-sized to fit canvas width)
 - iPhone device frame (from pre-rendered template)
 - Simulator screenshot composited inside the frame
@@ -420,9 +420,9 @@ done
 The script crops to the correct aspect ratio (top-center aligned — sides trimmed equally, top edge preserved so the headline stays put) and resizes to exact pixel dimensions. The resized image is saved as a separate file with `-resized.jpg` appended.
 
 Target dimensions per display size — adjust `TARGET_W` and `TARGET_H`:
+- iPhone 6.9" (default): `TARGET_W=1320 TARGET_H=2868`
+- iPhone 6.7": `TARGET_W=1290 TARGET_H=2796`
 - iPhone 6.5": `TARGET_W=1242 TARGET_H=2688`
-- iPhone 6.7" (default): `TARGET_W=1290 TARGET_H=2796`
-- iPhone 6.9": `TARGET_W=1320 TARGET_H=2868`
 
 **Step 4: Review all 3 versions with the user**
 
@@ -516,7 +516,7 @@ Also tell the user exactly which App Store Connect display size slot each screen
 After each screenshot is generated (or after the full set is complete), save generation state to the Claude Code memory system. Create or update a memory file (e.g., `aso_generated_screenshots.md`) with:
 
 - **Brand colour**: name + hex code
-- **Target display size**: e.g., iPhone 6.7" (1290x2796)
+- **Target display size**: e.g., iPhone 6.9" (1320x2868)
 - **For each generated screenshot**:
   - Benefit headline (ACTION VERB + DESCRIPTOR)
   - Benefit subfolder path (e.g., `screenshots/01-track-card-prices/`)
@@ -538,7 +538,7 @@ SKILL_DIR="$HOME/.claude/skills/appstore-screenshots"
 
 python3 "$SKILL_DIR/showcase.py" \
   --screenshots screenshots/final/01-*.jpg screenshots/final/02-*.jpg screenshots/final/03-*.jpg \
-  --github "github.com/adamlyttleapps" \
+  --github "github.com/NaufalRusada" \
   --output screenshots/showcase.png
 ```
 

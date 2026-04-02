@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate iPhone device frame template PNG.
+Generate iPhone 6.9" device frame template PNG.
 Output: assets/device_frame.png — standalone device image (not positioned on canvas).
 compose.py positions this dynamically based on text height.
 """
@@ -8,8 +8,8 @@ compose.py positions this dynamically based on text height.
 from PIL import Image, ImageDraw, ImageChops
 
 # ── Device dimensions ───────────────────────────────────────────────
-# Width is ~80% of 1290 canvas, matching reference screenshots
-DEVICE_W = 1030
+# Width is ~80% of 1320 canvas, matching reference screenshots
+DEVICE_W = 1056
 DEVICE_H = 2800           # tall enough to bleed off any canvas
 DEVICE_CORNER_R = 77
 BEZEL = 15
